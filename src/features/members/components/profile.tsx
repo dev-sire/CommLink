@@ -143,7 +143,7 @@ export const Profile = ({ memberId, onClose }: ProfileProps) => {
                     <p className="text-xl font-bold">{member.user.name}</p>
                     {currentMember?.role === "admin" && currentMember?._id !== memberId ? (
                         <div className="flex items-center gap-2 mt-4">
-                            <DropdownMenu>
+                            <DropdownMenu modal={false}>
                                 <DropdownMenuTrigger asChild>
                                     <Button variant="outline" disabled={isUpdatingMember} className="w-full capitalize">
                                         {member.role} <ChevronDown className="ml-2 size-4" />
