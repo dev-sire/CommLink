@@ -44,6 +44,17 @@ const schema = defineSchema({
     .index("by_conversation_id", ["conversationId"])
     .index("by_parent_message_id", ["parentMessageId"])
     .index("by_channel_id_parent_message_id_conversation_id", ["channelId", "parentMessageId", "conversationId"]),
+  drafts: defineTable({
+    workspaceId: v.id("workspaces"),
+    memberId: v.id("members"),
+    body: v.string(),
+    channelId: v.optional(v.id("channels")),
+    conversationId: v.optional(v.id("conversations")),
+    updatedAt: v.number(),
+  })
+    .index("by_member_id", ["memberId"])
+    .index("by_member_id_channel_id", ["memberId", "channelId"])
+    .index("by_member_id_conversation_id", ["memberId", "conversationId"]),
   reactions: defineTable({
     workspaceId: v.id("workspaces"),
     messageId: v.id("messages"),

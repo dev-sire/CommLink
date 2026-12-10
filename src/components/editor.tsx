@@ -24,6 +24,8 @@ interface EditorProps {
     disabled?: boolean;
     innerRef?: MutableRefObject<Quill | null>;
     variant?: "create" | "update";
+    // Fires on every content change (used for draft autosave).
+    onChange?: (body: string, isEmpty: boolean) => void;
 }
 
 const Editor = ({ 
@@ -33,7 +35,8 @@ const Editor = ({
     placeholder = "Write something...",
     defaultValue = [],
     disabled = false,
-    innerRef
+    innerRef,
+    onChange,
 }: EditorProps) => {
 
     const [text, setText] = useState("");
@@ -46,6 +49,7 @@ const Editor = ({
     const quillRef = useRef<Quill | null>(null);
     const defaultValueRef = useRef(defaultValue);
     const disabledRef = useRef(disabled);
+    const changeRef = useRef(onChange);
     const imageElementRef = useRef<HTMLInputElement>(null)
 
     useLayoutEffect(() => {
@@ -53,6 +57,7 @@ const Editor = ({
         placeholderRef.current = placeholder;
         defaultValueRef.current = defaultValue;
         disabledRef.current = disabled;
+        changeRef.current = onChange;
     })
 
     useEffect(() => {
@@ -78,7 +83,7 @@ const Editor = ({
                                 const text = quill.getText();
                                 const addedImage = imageElementRef.current?.files?.[0] || null;
 
-                                const isEmpty = !addedImage || text.replace(/<(.|\n)*?>/g, "").trim().length === 0;
+                                const isEmpty = !addedImage && text.replace(/<(.|\n)*?>/g, "").trim().length === 0;
 
                                 if(isEmpty) return;
 
@@ -112,6 +117,8 @@ const Editor = ({
         setText(quill.getText());
         quill.on(Quill.events.TEXT_CHANGE, () => {
             setText(quill.getText());
+            const isEmpty = quill.getText().trim().length === 0;
+            changeRef.current?.(JSON.stringify(quill.getContents()), isEmpty);
         })
 
         return () => {

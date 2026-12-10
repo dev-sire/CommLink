@@ -3,6 +3,7 @@ import { mutation, query, QueryCtx } from "./_generated/server";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { Doc, Id } from "./_generated/dataModel";
 import { paginationOptsValidator } from "convex/server";
+import { describeLocation } from "./helpers";
 
 const populateThread = async(ctx: QueryCtx, messageId: Id<"messages">) => {
     const messages = await ctx.db.query("messages")
@@ -341,5 +342,55 @@ export const create = mutation({
         })
 
         return messageId;
+    }
+})
+
+export const getSent = query({
+    args: {
+        workspaceId: v.id("workspaces"),
+        paginationOpts: paginationOptsValidator,
+    },
+    handler: async (ctx, args) => {
+        const userId = await getAuthUserId(ctx);
+
+        if(!userId){
+            throw new Error("Unauthorized");
+        }
+
+        const member = await getMember(ctx, args.workspaceId, userId);
+
+        if(!member){
+            throw new Error("Unauthorized");
+        }
+
+        const results = await ctx.db
+            .query("messages")
+            .withIndex("by_member_id", (q) => q.eq("memberId", member._id))
+            .order("desc")
+            .paginate(args.paginationOpts);
+
+        const page = await Promise.all(
+            results.page.map(async (message) => {
+                const location = await describeLocation(ctx, member._id, message);
+
+                // Skip messages whose channel or conversation no longer exists.
+                if(!location) return null;
+
+                return {
+                    _id: message._id,
+                    _creationTime: message._creationTime,
+                    body: message.body,
+                    image: message.image ? await ctx.storage.getUrl(message.image) : undefined,
+                    updatedAt: message.updatedAt,
+                    isReply: !!message.parentMessageId,
+                    location,
+                };
+            })
+        );
+
+        return {
+            ...results,
+            page: page.filter((m): m is NonNullable<typeof m> => m !== null),
+        };
     }
 })

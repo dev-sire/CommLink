@@ -15,10 +15,12 @@ import { useGetMembers } from "@/features/members/api/use-get-members";
 import { UserItem } from "./user-item";
 import { useCreateChannelModal } from "@/features/channels/store/use-create-channel-modal";
 import { useMemberId } from "@/hooks/use-member-id";
+import { usePathname } from "next/navigation";
 
 export const WorkspaceSidebar = () => {
 
     const memberId = useMemberId();
+    const pathname = usePathname();
     const workspaceId = useWorkspaceId();
     const channelId = useChannelId();
     const [_open, setOpen] = useCreateChannelModal();
@@ -57,6 +59,7 @@ export const WorkspaceSidebar = () => {
                     label="Drafts & Sent"
                     icon={SendHorizonal}
                     id="drafts"
+                    variant={pathname.endsWith("/channel/drafts") ? "active" : "default"}
                 />
             </div>
             <WorkspaceSection 

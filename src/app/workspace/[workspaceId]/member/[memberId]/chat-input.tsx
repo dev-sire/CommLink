@@ -1,5 +1,8 @@
 import { useCreateMessage } from "@/features/messages/api/use-create-message";
 import { useGenerateUploadUrl } from "@/features/upload/api/use-generate-upload-url";
+import { useGetDraft } from "@/features/drafts/api/use-get-draft";
+import { useDraftAutosave } from "@/features/drafts/use-draft-autosave";
+import { parseDraftBody } from "@/features/drafts/parse-draft";
 import { useWorkspaceId } from "@/hooks/use-workspace-id";
 import dynamic from "next/dynamic";
 import Quill from "quill";
@@ -20,13 +23,40 @@ type CreateMessageValues = {
     image: Id<"_storage"> | undefined;
 }
 
+// Loads the saved draft once, then mounts the editor with it. The inner
+// component is keyed by conversation so each DM keeps its own draft.
 export const ChatInput = ({ placeholder, conversationId }: ChatInputProps) => {
+    const workspaceId = useWorkspaceId();
+    const { data: draft, isLoading } = useGetDraft({ workspaceId, conversationId });
+
+    if (isLoading) {
+        return <div className="px-5 w-full h-[116px]" />;
+    }
+
+    return (
+        <ConversationEditor
+            key={conversationId}
+            placeholder={placeholder}
+            conversationId={conversationId}
+            initialDraft={draft?.body}
+        />
+    );
+}
+
+const ConversationEditor = ({
+    placeholder,
+    conversationId,
+    initialDraft,
+}: ChatInputProps & { initialDraft?: string }) => {
 
     const [editorKey, setEditorKey] = useState(0);
     const [isPending, setIsPending] = useState(false);
+    // Only used to seed the editor; later server updates are intentionally ignored.
+    const [seed, setSeed] = useState(() => parseDraftBody(initialDraft));
     const workspaceId = useWorkspaceId();
     const { mutate: createMessage } = useCreateMessage();
     const { mutate: generateUploadUrl } = useGenerateUploadUrl();
+    const { onChange, cancel, clear } = useDraftAutosave({ workspaceId, conversationId });
     
     const editorRef = useRef<Quill | null>(null);
 
@@ -34,6 +64,7 @@ export const ChatInput = ({ placeholder, conversationId }: ChatInputProps) => {
         try {
             setIsPending(true)
             editorRef?.current?.enable(false)
+            cancel()
 
             const values: CreateMessageValues = {
                 conversationId,
@@ -64,8 +95,10 @@ export const ChatInput = ({ placeholder, conversationId }: ChatInputProps) => {
             }
 
             await createMessage(values, { throwError: true })
+            await clear()
+            setSeed(undefined)
             setEditorKey((prev) => prev + 1)
-        } catch (error) {
+        } catch {
             toast.error("Failed to send message")
         } finally {
             setIsPending(false)
@@ -79,6 +112,8 @@ export const ChatInput = ({ placeholder, conversationId }: ChatInputProps) => {
                 key={editorKey}
                 placeholder={placeholder} 
                 onSubmit={handleSubmit} 
+                onChange={onChange}
+                defaultValue={seed}
                 disabled={isPending} 
                 innerRef={editorRef}
             />
