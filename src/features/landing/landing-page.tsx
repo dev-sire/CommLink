@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Hanken_Grotesk } from "next/font/google";
 
 import { cn } from "@/lib/utils";
+import NavigationMenu from "@/components/ui/navigation-menu-05";
 import styles from "./landing.module.css";
 import { ChatDemo } from "./chat-demo";
 import { FeatureRows } from "./feature-rows";
@@ -34,21 +35,13 @@ export const LandingPage = ({ isSignedIn = false }: { isSignedIn?: boolean }) =>
 
     return (
     <div className={cn(body.variable, styles.root, "min-h-full bg-white")}>
-        <header className="sticky top-0 z-50 border-b border-white/10 bg-[#001a6e] text-white">
+        <header id="top" className="sticky top-0 z-50 border-b border-white/10 bg-[#001a6e] text-white">
             <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
                 <Link href="/" aria-label="CommLink home" className={cn("shrink-0 rounded-md", focus)}>
                     <Image src="/logo-light.svg" alt="CommLink" width={2000} height={424} priority className="h-7 w-auto sm:h-8" />
                 </Link>
-                <nav className="flex items-center gap-x-1 text-[15px] sm:gap-x-2" aria-label="Main">
-                    <a href="#features" className={cn("hidden rounded-md px-3 py-2 text-[#c9d4f5] hover:text-white md:block", focus)}>
-                        Features
-                    </a>
-                    <a href="#get-started" className={cn("hidden rounded-md px-3 py-2 text-[#c9d4f5] hover:text-white md:block", focus)}>
-                        Get started
-                    </a>
-                    <a href="#faq" className={cn("hidden rounded-md px-3 py-2 text-[#c9d4f5] hover:text-white md:block", focus)}>
-                        FAQ
-                    </a>
+                <NavigationMenu className="hidden lg:flex" />
+                <div className="flex items-center gap-x-1 text-[15px] sm:gap-x-2">
                     {!isSignedIn && (
                         <Link href={SIGN_IN} className={cn("rounded-md px-3 py-2 text-[#c9d4f5] hover:text-white", focus)}>
                             Sign in
@@ -60,7 +53,7 @@ export const LandingPage = ({ isSignedIn = false }: { isSignedIn?: boolean }) =>
                     >
                         {cta.label}
                     </Link>
-                </nav>
+                </div>
             </div>
         </header>
 
