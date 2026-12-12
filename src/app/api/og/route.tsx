@@ -15,6 +15,8 @@ export async function GET( request: NextRequest ) {
     return new ImageResponse((
         <div tw="flex flex-col p-8 w-full h-full items-start bg-white">
             <div tw="flex items-center justify-center w-full flex-col">
+                {/* next/image is not supported inside ImageResponse */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={imageUrl} width={400} height={100} alt="logo" />
                 <p tw="font-bold text-lg text-[#616061] text-center">Streamline your teamwork with CommLink. Enjoy seamless communication, task management, and document sharing, all in one centralized platform.</p>
             </div>

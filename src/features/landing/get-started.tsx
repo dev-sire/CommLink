@@ -41,9 +41,9 @@ const steps = [
 ];
 
 export const GetStarted = ({ cta }: { cta: { href: string; label: string } }) => (
-    <section id="get-started" className="scroll-mt-6 bg-white py-20 sm:py-28">
+    <section id="get-started" className="scroll-mt-20 bg-white py-20 sm:py-28">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-            <div className="lg:sticky lg:top-12 lg:self-start">
+            <div className="lg:sticky lg:top-24 lg:self-start">
                 <h2 className={`${styles.display} text-4xl font-bold leading-[1.05] sm:text-5xl`}>
                     Up and running in five steps
                 </h2>

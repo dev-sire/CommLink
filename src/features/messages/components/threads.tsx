@@ -93,7 +93,7 @@ export const Thread = ({ messageId, onClose }: ThreadProps) => {
 
             await createMessage(values, { throwError: true })
             setEditorKey((prev) => prev + 1)
-        } catch (error) {
+        } catch {
             toast.error("Failed to send message")
         } finally {
             setIsPending(false)

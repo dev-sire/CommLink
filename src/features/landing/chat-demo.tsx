@@ -78,9 +78,9 @@ export const ChatDemo = () => {
     };
 
     return (
-        <div className="w-full max-w-[600px]">
-            <div className="flex h-[440px] overflow-hidden rounded-[14px] bg-white shadow-[0_28px_60px_-24px_rgba(0,0,0,0.6)]">
-                <aside className="hidden w-[176px] shrink-0 flex-col bg-[#074799] py-3 sm:flex" aria-hidden="true">
+        <div className="w-full max-w-[960px] text-left">
+            <div className="flex h-[480px] overflow-hidden rounded-[14px] bg-white text-[#0e1730] shadow-[0_28px_60px_-24px_rgba(0,0,0,0.6)]">
+                <aside className="hidden w-[220px] shrink-0 flex-col bg-[#074799] py-3 sm:flex" aria-hidden="true">
                     <div className="mx-4 mb-3 flex items-center justify-between text-sm font-semibold text-white">
                         Northwind
                         <ChevronDown className="size-4" />
@@ -210,7 +210,7 @@ export const ChatDemo = () => {
                     </form>
                 </section>
             </div>
-            <p className="mt-3 text-sm text-[#c9d4f5]">
+            <p className="mt-3 text-center text-sm text-[#c9d4f5]">
                 This is a working demo. Send a message or tap a reaction.
             </p>
         </div>

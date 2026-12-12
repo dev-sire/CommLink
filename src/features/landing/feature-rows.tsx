@@ -23,13 +23,13 @@ const Row = ({
     preview: ReactNode;
     children: ReactNode;
 }) => (
-    <div className="grid gap-5 border-t border-[#cfd9ee] py-10 md:grid-cols-12 md:gap-8">
-        <h3 className={`${styles.display} text-2xl font-semibold md:col-span-4`}>{title}</h3>
-        <p className="max-w-[46ch] text-[17px] leading-relaxed text-[#3b4766] md:col-span-4">{children}</p>
-        <div className="md:col-span-4">
-            <div className="rounded-[10px] bg-white p-4 ring-1 ring-[#d3dcef]">{preview}</div>
+    <article className="flex flex-col rounded-xl border border-[#d3dcef] bg-white p-6">
+        <h3 className={`${styles.display} text-xl font-semibold`}>{title}</h3>
+        <p className="mb-6 mt-2 leading-relaxed text-[#3b4766]">{children}</p>
+        <div className="mt-auto rounded-lg bg-[#eef3fb] p-3">
+            <div className="rounded-md bg-white p-3">{preview}</div>
         </div>
-    </div>
+    </article>
 );
 
 const Tile = ({ name, color }: { name: string; color: string }) => (
@@ -133,7 +133,7 @@ const RichTextPreview = () => (
 );
 
 export const FeatureRows = () => (
-    <div>
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <Row title="Channels" preview={<ChannelsPreview />}>
             Give every topic its own channel, from #general to #launch-plans. Admins create the channels, and
             everyone in the workspace can read along and post.

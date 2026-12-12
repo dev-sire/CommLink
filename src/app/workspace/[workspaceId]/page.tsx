@@ -27,7 +27,7 @@ const WorkspaceIdPage = () => {
             setOpen(true);
         }
         
-    }, [channelId, workspaceLoading, channelsLoading, workspace, open, setOpen, router, member, memberLoading, isAdmin]);
+    }, [channelId, workspaceId, workspaceLoading, channelsLoading, workspace, open, setOpen, router, member, memberLoading, isAdmin]);
 
     if(workspaceLoading || channelsLoading || memberLoading){
         return(
