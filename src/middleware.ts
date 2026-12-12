@@ -4,7 +4,11 @@ import {
     nextjsMiddlewareRedirect,
 } from "@convex-dev/auth/nextjs/server";
 
-const isPublicPage = createRouteMatcher(["/auth"]);
+// Reachable without signing in.
+const isPublicRoute = createRouteMatcher(["/", "/auth", "/api/og"]);
+// The sign-in page is pointless for a signed-in user: send them to the app.
+// The landing page ("/") is deliberately NOT here; everyone can see it.
+const isSignedOutOnlyRoute = createRouteMatcher(["/auth"]);
 
 export default convexAuthNextjsMiddleware(async (request, { convexAuth }) => {
     // isAuthenticated() is async in recent @convex-dev/auth versions.
@@ -12,11 +16,11 @@ export default convexAuthNextjsMiddleware(async (request, { convexAuth }) => {
     // visitor look authenticated.
     const isAuthenticated = await convexAuth.isAuthenticated();
 
-    if (!isPublicPage(request) && !isAuthenticated) {
+    if (!isPublicRoute(request) && !isAuthenticated) {
         return nextjsMiddlewareRedirect(request, "/auth");
     }
-    if (isPublicPage(request) && isAuthenticated) {
-        return nextjsMiddlewareRedirect(request, "/");
+    if (isSignedOutOnlyRoute(request) && isAuthenticated) {
+        return nextjsMiddlewareRedirect(request, "/home");
     }
 });
 

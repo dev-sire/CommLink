@@ -20,6 +20,8 @@
 .DS_Store
 *.pem
 
+commlink-release
+
 # debug
 npm-debug.log*
 yarn-debug.log*

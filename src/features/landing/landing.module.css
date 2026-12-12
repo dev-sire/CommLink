@@ -1,0 +1,39 @@
+.root {
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    color: #0e1730;
+    -webkit-font-smoothing: antialiased;
+}
+
+.display {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* The one orchestrated moment: the demo conversation plays in on load. */
+.msg {
+    opacity: 0;
+    animation: msgIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: var(--d, 0s);
+}
+
+.msg.now {
+    animation-delay: 0s;
+}
+
+@keyframes msgIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .msg {
+        opacity: 1;
+        animation: none;
+    }
+}

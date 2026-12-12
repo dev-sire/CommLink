@@ -5,8 +5,12 @@ import { SignInFlow } from "../type"
 import { SignInCard } from "./sign-in-card"
 import { SignUpCard } from "./sign-up-card"
 
-const AuthScreen = () => {
-    const [state, setState] = useState<SignInFlow>("signIn")
+interface AuthScreenProps {
+    initialFlow?: SignInFlow;
+}
+
+const AuthScreen = ({ initialFlow = "signIn" }: AuthScreenProps) => {
+    const [state, setState] = useState<SignInFlow>(initialFlow)
 
   return (
     <div className="flex h-full items-center justify-center bg-[#001a6e]">
