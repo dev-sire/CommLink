@@ -19,48 +19,16 @@
     font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-/* ---------- Hero backdrop ---------- */
-.heroGrid {
+/* ---------- Hero backdrop: brand blue with paper grain ---------- */
+.backdrop {
+    background-color: #074799;
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-    background-size: 54px 54px;
-    mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 25%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 25%, transparent 78%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #074799 0%, #074799 45%, #05336b 100%);
 }
 
-.heroWord {
-    display: inline-block;
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(0.45em);
-    animation: wordIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    animation-delay: var(--wd, 0s);
-}
-
-@keyframes wordIn {
-    to {
-        opacity: 1;
-        filter: blur(0);
-        transform: none;
-    }
-}
-
-.gradientText {
-    background: linear-gradient(92deg, #36c5f0 0%, #2eb67d 40%, #ecb22e 75%, #e01e5a 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.pulseDot {
-    animation: pulseDot 2.2s ease-out infinite;
-}
-
-@keyframes pulseDot {
-    0% { box-shadow: 0 0 0 0 rgba(46, 182, 125, 0.55); }
-    70% { box-shadow: 0 0 0 9px rgba(46, 182, 125, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(46, 182, 125, 0); }
+.hand {
+    font-family: var(--font-hand), cursive;
 }
 
 /* Shine sweep on primary buttons */
@@ -81,40 +49,6 @@
 
 .shine:hover::before {
     transform: translateX(130%);
-}
-
-/* ---------- Floating chips around the demo ---------- */
-.floatChip {
-    animation: floatY var(--fdur, 6s) ease-in-out infinite;
-    animation-delay: var(--fd, 0s);
-}
-
-@keyframes floatY {
-    0%, 100% { transform: translateY(0) rotate(var(--fr, 0deg)); }
-    50% { transform: translateY(-12px) rotate(var(--fr, 0deg)); }
-}
-
-/* ---------- Marquee ---------- */
-.marquee {
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-}
-
-.marqueeTrack {
-    display: flex;
-    width: max-content;
-    gap: 2.75rem;
-    padding-right: 2.75rem;
-    animation: marquee 32s linear infinite;
-}
-
-.marquee:hover .marqueeTrack {
-    animation-play-state: paused;
-}
-
-@keyframes marquee {
-    to { transform: translateX(-50%); }
 }
 
 /* ---------- Chat demo ---------- */
@@ -269,20 +203,11 @@
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-    .heroWord,
     .msg,
-    .floatChip,
-    .marqueeTrack,
     .pop,
     .in .tile,
-    .typingDot,
-    .pulseDot {
+    .typingDot {
         animation: none !important;
-    }
-    .heroWord {
-        opacity: 1;
-        filter: none;
-        transform: none;
     }
     .msg {
         opacity: 1;
@@ -292,9 +217,6 @@
         transform: none;
         filter: none;
         transition: none;
-    }
-    .marqueeTrack {
-        transform: none;
     }
     .caret::after {
         animation: none;

@@ -4,6 +4,9 @@ import Link from "next/link";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
+import { FaGithub } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
+
 import { cn } from "@/lib/utils";
 import styles from "./landing.module.css";
 import { Reveal } from "./reveal";
@@ -15,6 +18,12 @@ const steps = [
     {
         title: "Create your account",
         body: "Sign up with an email and password, or continue with GitHub or Google.",
+        extra: (
+            <span className="mt-3 flex items-center gap-3" aria-hidden="true">
+                <FaGithub className="size-7" />
+                <FcGoogle className="size-7" />
+            </span>
+        ),
     },
     {
         title: "Create a workspace",
@@ -78,12 +87,6 @@ export const GetStarted = ({ cta }: { cta: { href: string; label: string } }) =>
         <section id="get-started" className="scroll-mt-20 bg-white py-20 sm:py-28">
             <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
                 <Reveal className="lg:sticky lg:top-24 lg:self-start">
-                    <p className="mb-4 flex items-center gap-2">
-                        <span className="h-px w-6 bg-[#074799]" aria-hidden="true" />
-                        <span className={cn(styles.mono, "text-xs font-medium uppercase tracking-[0.22em] text-[#074799]")}>
-                            Get started
-                        </span>
-                    </p>
                     <h2 className={`${styles.display} text-4xl font-bold leading-[1.05] sm:text-5xl`}>
                         Up and running in five steps
                     </h2>
@@ -215,12 +218,6 @@ export const SelfHost = () => {
         <section className="bg-[#eef3fb] py-20 sm:py-24">
             <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
                 <Reveal>
-                    <p className="mb-4 flex items-center gap-2">
-                        <span className="h-px w-6 bg-[#074799]" aria-hidden="true" />
-                        <span className={cn(styles.mono, "text-xs font-medium uppercase tracking-[0.22em] text-[#074799]")}>
-                            Self-host
-                        </span>
-                    </p>
                     <h2 className={`${styles.display} text-3xl font-bold sm:text-4xl`}>Run your own copy</h2>
                     <p className="mt-4 max-w-[46ch] text-[17px] leading-relaxed text-[#3b4766]">
                         CommLink is a Next.js app on Convex. Install the dependencies, start Convex to create your
