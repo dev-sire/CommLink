@@ -1,9 +1,12 @@
-import { isAuthenticatedNextjs } from "@convex-dev/auth/nextjs/server";
-import { LandingPage } from "@/features/landing/landing-page";
+import AuthScreen from "@/features/auth/components/auth-screens"
 
-// Public landing page, shown to everyone. Signed-in visitors get an
-// "Open CommLink" button that goes to /home (their workspace).
-export default async function Page() {
-    const isSignedIn = await isAuthenticatedNextjs();
-    return <LandingPage isSignedIn={isSignedIn} />;
+interface AuthPageProps {
+  searchParams: { flow?: string }
 }
+
+// /auth?flow=signUp opens the sign-up form (used by the landing page).
+const AuthPage = ({ searchParams }: AuthPageProps) => {
+  return <AuthScreen initialFlow={searchParams.flow === "signUp" ? "signUp" : "signIn"} />
+}
+
+export default AuthPage

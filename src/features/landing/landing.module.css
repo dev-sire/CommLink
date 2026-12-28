@@ -2,18 +2,125 @@
     font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
     color: #0e1730;
     -webkit-font-smoothing: antialiased;
+    --ink: #050d2b;
+    --brand: #074799;
+    --slack-blue: #36c5f0;
+    --slack-green: #2eb67d;
+    --slack-yellow: #ecb22e;
+    --slack-red: #e01e5a;
 }
 
 .display {
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
 }
 
-/* The one orchestrated moment: the demo conversation plays in on load. */
+.mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ---------- Hero backdrop ---------- */
+.heroGrid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 25%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, black 25%, transparent 78%);
+}
+
+.heroWord {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.45em);
+    animation: wordIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: var(--wd, 0s);
+}
+
+@keyframes wordIn {
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: none;
+    }
+}
+
+.gradientText {
+    background: linear-gradient(92deg, #36c5f0 0%, #2eb67d 40%, #ecb22e 75%, #e01e5a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.pulseDot {
+    animation: pulseDot 2.2s ease-out infinite;
+}
+
+@keyframes pulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(46, 182, 125, 0.55); }
+    70% { box-shadow: 0 0 0 9px rgba(46, 182, 125, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 182, 125, 0); }
+}
+
+/* Shine sweep on primary buttons */
+.shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%);
+    transform: translateX(-130%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+.shine:hover::before {
+    transform: translateX(130%);
+}
+
+/* ---------- Floating chips around the demo ---------- */
+.floatChip {
+    animation: floatY var(--fdur, 6s) ease-in-out infinite;
+    animation-delay: var(--fd, 0s);
+}
+
+@keyframes floatY {
+    0%, 100% { transform: translateY(0) rotate(var(--fr, 0deg)); }
+    50% { transform: translateY(-12px) rotate(var(--fr, 0deg)); }
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+
+.marqueeTrack {
+    display: flex;
+    width: max-content;
+    gap: 2.75rem;
+    padding-right: 2.75rem;
+    animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marqueeTrack {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+/* ---------- Chat demo ---------- */
 .msg {
     opacity: 0;
-    animation: msgIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    animation-delay: var(--d, 0s);
+    animation: msgIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
 .msg.now {
@@ -31,9 +138,165 @@
     }
 }
 
+.typingDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #64748b;
+    animation: typingBounce 1.1s ease-in-out infinite;
+}
+
+.typingDot:nth-child(2) { animation-delay: 0.15s; }
+.typingDot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: none; opacity: 0.4; }
+    30% { transform: translateY(-3px); opacity: 1; }
+}
+
+.pop {
+    animation: pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes pop {
+    0% { transform: scale(0.4); }
+    100% { transform: scale(1); }
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(6px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 0.7s ease;
+    transition-delay: var(--rd, 0s);
+    will-change: opacity, transform, filter;
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+/* Join-code tiles pop once their parent reveals */
+.in .tile {
+    animation: tilePop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+    animation-delay: var(--td, 0s);
+}
+
+@keyframes tilePop {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.75);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Get-started progress line ---------- */
+.stepDot {
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.stepDot[data-active="true"] {
+    background: linear-gradient(135deg, #2f6bff, #074799);
+    color: #fff;
+    box-shadow: 0 0 0 6px rgba(47, 107, 255, 0.12);
+}
+
+.stepLineFill {
+    transform-origin: top center;
+    transform: scaleY(var(--sp, 0));
+}
+
+/* ---------- Terminal ---------- */
+.caret::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    margin-left: 3px;
+    background: #7dd3fc;
+    vertical-align: -0.15em;
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ---------- FAQ accordion ---------- */
+.faqBody {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.faqItem[data-open="true"] .faqBody {
+    grid-template-rows: 1fr;
+}
+
+.faqBody > div {
+    overflow: hidden;
+}
+
+.faqIcon {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.faqItem[data-open="true"] .faqIcon {
+    transform: rotate(135deg);
+}
+
+/* ---------- Demo scrollbar ---------- */
+.scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+    background: #c7d3ea;
+    border-radius: 9999px;
+}
+
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+    .heroWord,
+    .msg,
+    .floatChip,
+    .marqueeTrack,
+    .pop,
+    .in .tile,
+    .typingDot,
+    .pulseDot {
+        animation: none !important;
+    }
+    .heroWord {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
     .msg {
         opacity: 1;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+    .marqueeTrack {
+        transform: none;
+    }
+    .caret::after {
         animation: none;
     }
 }
