@@ -30,7 +30,6 @@ const faqs: [string, string][] = [
     ["Can I run it myself?", "Yes. CommLink is a Next.js app on Convex, and you can deploy your own copy."],
 ];
 
-const SIGN_UP = "/auth?flow=signUp";
 const SIGN_IN = "/auth";
 
 const STACK = [
@@ -52,12 +51,12 @@ const focus =
 export const LandingPage = ({ isSignedIn = false }: { isSignedIn?: boolean }) => {
     const cta = isSignedIn
         ? { href: "/home", label: "Open CommLink" }
-        : { href: SIGN_UP, label: "Create a workspace" };
+        : { href: SIGN_IN, label: "Sign in" };
 
     return (
         <div className={cn(sans.variable, hand.variable, mono.variable, styles.root, "min-h-full bg-white")}>
             <ScrollProgress />
-            <SiteHeader cta={cta} isSignedIn={isSignedIn} />
+            <SiteHeader cta={cta} />
 
             {/* ---------------- Hero ---------------- */}
             <div className={cn(styles.backdrop, "text-white")}>
@@ -93,21 +92,10 @@ export const LandingPage = ({ isSignedIn = false }: { isSignedIn?: boolean }) =>
                             {cta.label}
                             <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
-                        {!isSignedIn && (
-                            <Link
-                                href={SIGN_IN}
-                                className={cn(
-                                    "rounded-full border border-white/25 bg-white/5 px-7 py-3.5 font-semibold backdrop-blur transition-all duration-300 hover:border-white/40 hover:bg-white/10",
-                                    focus
-                                )}
-                            >
-                                Sign in
-                            </Link>
-                        )}
                     </div>
                     {!isSignedIn && (
                         <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2 text-sm text-[#dce7f8]">
-                            Sign up with email,
+                            New here? Sign up on the next screen with email,
                             <FaGithub className="size-4" aria-hidden="true" /> GitHub or
                             <span className="flex size-5 items-center justify-center rounded-full bg-white">
                                 <FcGoogle className="size-3.5" aria-hidden="true" />
@@ -182,7 +170,7 @@ export const LandingPage = ({ isSignedIn = false }: { isSignedIn?: boolean }) =>
                 </div>
             </section>
 
-            <CtaFooter cta={cta} isSignedIn={isSignedIn} />
+            <CtaFooter cta={cta} />
         </div>
     );
 };

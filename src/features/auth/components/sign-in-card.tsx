@@ -44,7 +44,7 @@ export const SignInCard = ({ setState }: SignInCardProps) => {
         <Card className="w-full h-full p-8">
             <CardHeader className="px-0 pt-0">
                 <CardTitle className="px-0 pt-0">
-                    Login in continue
+                    Log in to continue
                 </CardTitle>
                 <CardDescription>
                     Use your email or any other service to continue.

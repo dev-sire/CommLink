@@ -14,11 +14,10 @@ const items = [
 
 export const SiteHeader = ({
     cta,
-    isSignedIn,
 }: {
     cta: { href: string; label: string };
-    isSignedIn: boolean;
 }) => {
+
     return (
         <LiquidGlassNavbar
             logo={
@@ -28,10 +27,10 @@ export const SiteHeader = ({
                     width={2000}
                     height={424}
                     priority
-                    className={cn("h-6 w-auto")}
+                    className={cn("h-6 w-auto transition-opacity")}
                 />
             }
-            items={isSignedIn ? items : [...items, { label: "Sign in", href: "/auth" }]}
+            items={items}
             cta={cta}
         />
     );

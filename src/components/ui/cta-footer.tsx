@@ -4,11 +4,11 @@ import { ArrowRight } from "lucide-react";
 
 const columns = [
     { title: "Product", links: [["Demo", "#demo"], ["Features", "#features"], ["FAQ", "#faq"]] },
-    { title: "Start", links: [["Get started", "#get-started"], ["Sign in", "/auth"], ["Create a workspace", "/auth?flow=signUp"]] },
+    { title: "Start", links: [["Get started", "#get-started"], ["Sign in", "/auth"]] },
     { title: "Author", links: [["Aman Shahid on GitHub", "https://github.com/dev-sire"]] },
 ];
 
-export function CtaFooter({ cta, isSignedIn }: { cta: { href: string; label: string }; isSignedIn: boolean }) {
+export function CtaFooter({ cta }: { cta: { href: string; label: string } }) {
     return (
         <footer className="bg-white px-4 sm:px-6">
             <div className="mx-auto max-w-6xl pt-16">
@@ -23,11 +23,6 @@ export function CtaFooter({ cta, isSignedIn }: { cta: { href: string; label: str
                         <Link href={cta.href} className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#074799]">
                             {cta.label} <ArrowRight className="size-4" />
                         </Link>
-                        {!isSignedIn && (
-                            <Link href="/auth" className="rounded-full border border-white/40 px-6 py-3 font-semibold hover:bg-white/10">
-                                Sign in
-                            </Link>
-                        )}
                     </div>
                 </div>
 

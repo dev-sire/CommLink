@@ -2,7 +2,6 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-
 const SPRING = { type: "spring", stiffness: 380, damping: 32 } as const;
 
 type Link = { label: string; href: string };
